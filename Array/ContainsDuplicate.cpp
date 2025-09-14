@@ -8,5 +8,17 @@
 // Input: nums = [1, 2, 3, 4]
 // Output: false
 
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        map<int,int>mp;
+        for(int i = 0; i < nums.size(); i++)
+            mp[nums[i]]++;
 
+        for(auto&num : mp){
+            if(num.second > 1) return true;
+        }
+        return false;
+    }
+};
 
